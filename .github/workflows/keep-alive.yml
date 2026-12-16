@@ -1,0 +1,31 @@
+# يُبقي السيرفر وقاعدة البيانات شغّالين:
+# Supabase المجاني يوقف المشروع إذا لم يُستخدم لفترة، وRender المجاني ينام عند الخمول.
+# كل يومين نطلب عدد التعليقات (طلب يمر على قاعدة البيانات فعلاً).
+# إذا فشل الطلب يفشل الـ workflow ويصلك بريد من GitHub كتنبيه.
+
+name: Keep API and database alive
+
+on:
+  schedule:
+    - cron: "0 9 */2 * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping API (touches the database)
+        run: |
+          URL="https://archive-aph.onrender.com/api/comment-counts/mohammed"
+          # Render قد يحتاج قرابة دقيقة ليستيقظ، لذلك نعيد المحاولة
+          for attempt in 1 2 3 4; do
+            code=$(curl -s -o response.json -w "%{http_code}" --max-time 120 "$URL" || echo "000")
+            echo "Attempt $attempt: HTTP $code"
+            if [ "$code" = "200" ]; then
+              head -c 200 response.json; echo
+              exit 0
+            fi
+            sleep 30
+          done
+          echo "::error::API did not respond. Check Supabase (paused?) and Render logs."
+          exit 1
