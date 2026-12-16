@@ -63,7 +63,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/theme.css">
+  <script>(function(){try{var t=localStorage.getItem("archive_theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;}catch(e){}})();</script>
   <link rel="stylesheet" href="assets/css/home.css">
+  <link rel="stylesheet" href="assets/css/comments.css">
 
   <!-- 6. نظام الإشعارات (OneSignal) -->
   <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
@@ -144,6 +147,8 @@
   <div class="wrap">
     <h1>أرشيف عائلة عبد الله العايدي</h1>
     <p>مساحة لحفظ صور شهداء العائلة وذكرياتها عبر السنين.</p>
+    <p class="en-intro" lang="en" dir="ltr">The Alaydi Family Archive is a digital archive of photos and records preserving the memory of Mohammed Alaydi (1980–2025) and Abdulmajeed Alaydi (1978–2014), two members of our family from Gaza.</p>
+    <div class="account-slot" data-account-slot></div>
   </div>
 </header>
 
@@ -260,6 +265,10 @@
   <span style="direction: ltr; display: inline-block;">© 2026 <a href="https://abdallahalaydi.com" target="_blank" rel="noopener">ABDALLAH ALAYDI</a>. All Rights Reserved.</span>
 </footer>
 
+<script src="assets/js/config.js?v=2"></script>
+<script src="assets/js/comments.js"></script>
+<script src="assets/js/account.js"></script>
 <script src="assets/js/home.js"></script>
+<script src="assets/js/theme.js"></script>
 </body>
 </html>

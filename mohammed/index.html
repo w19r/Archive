@@ -61,6 +61,8 @@
   </script>
 
   <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/theme.css">
+  <script>(function(){try{var t=localStorage.getItem("archive_theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;}catch(e){}})();</script>
   <link rel="stylesheet" href="../assets/css/gallery.css">
   <link rel="stylesheet" href="../assets/css/components.css">
   <link rel="stylesheet" href="../assets/css/comments.css">
@@ -93,6 +95,7 @@
         <span id="pdf-btn-label">تصدير الأرشيف (PDF)</span>
       </button>
     </div>
+    <div class="account-slot" data-account-slot></div>
   </div>
 </header>
 
@@ -220,6 +223,8 @@
 </script>
 <script src="../assets/js/config.js?v=2"></script>
 <script src="../assets/js/comments.js"></script>
+<script src="../assets/js/account.js"></script>
 <script src="../assets/js/gallery.js"></script>
+<script src="../assets/js/theme.js"></script>
 </body>
 </html>

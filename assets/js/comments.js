@@ -53,12 +53,14 @@
     localStorage.setItem(USER_TOKEN_KEY, token);
     localStorage.setItem(USER_DATA_KEY, JSON.stringify(user));
     syncUI();
+    document.dispatchEvent(new CustomEvent("archive:auth", { detail: { user } }));
   }
 
   function clearSession() {
     localStorage.removeItem(USER_TOKEN_KEY);
     localStorage.removeItem(USER_DATA_KEY);
     syncUI();
+    document.dispatchEvent(new CustomEvent("archive:auth", { detail: { user: null } }));
   }
 
   function escapeHtml(str) {
@@ -360,12 +362,15 @@
     }
   }
 
+  // سبب فتح نافذة الدخول: "للتعليق" من درج التعليقات، وفارغ من زر الحساب في الترويسة
+  let authPurpose = "للتعليق";
+
   function setAuthMode(mode) {
     authMode = mode;
     const isReg = mode === "register";
     document.getElementById("auth-modal-title").textContent = isReg
-      ? "إنشاء حساب جديد للتعليق"
-      : "تسجيل الدخول للتعليق";
+      ? `إنشاء حساب جديد ${authPurpose}`.trim()
+      : `تسجيل الدخول ${authPurpose}`.trim();
     document.getElementById("auth-submit").textContent = isReg ? "إنشاء الحساب" : "دخول";
     const nameWrap = document.getElementById("auth-name-wrap");
     const nameInput = document.getElementById("auth-name");
@@ -380,7 +385,9 @@
     st.className = "cm-status";
   }
 
-  function openAuthModal(mode = "login") {
+  function openAuthModal(mode = "login", purpose = "للتعليق") {
+    mountUI();
+    authPurpose = typeof purpose === "string" ? purpose : "للتعليق";
     setAuthMode(mode);
     const modal = document.getElementById("auth-modal");
     modal.classList.add("open");
@@ -662,6 +669,16 @@
   }
 
   // إتاحة الدوال لملف gallery.js
+  // جلسة المستخدم المشتركة (يستخدمها زر الحساب في الترويسة)
+  window.ArchiveAuth = {
+    getUser,
+    isLoggedIn: () => Boolean(getToken() && getUser()),
+    openLogin: (purpose) => openAuthModal("login", purpose),
+    openRegister: (purpose) => openAuthModal("register", purpose),
+    logout: clearSession,
+    escapeHtml,
+  };
+
   window.ArchiveComments = {
     open: openDrawer,
     openAuth: openAuthModal,

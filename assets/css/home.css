@@ -127,3 +127,8 @@ footer > span a:hover { color: var(--ink); text-decoration: underline; }
   .btn-pill-accept { padding: 6px 13px; font-size: 0.78rem; }
   .btn-pill-later { padding: 6px 10px; font-size: 0.74rem; }
 }
+/* سطر تعريفي بالإنجليزية للزوار غير العرب */
+header p.en-intro {
+  max-width: 62ch; margin: 14px auto 0; font-family: Georgia, 'Times New Roman', serif;
+  font-size: 0.95rem; line-height: 1.6; color: var(--mist); font-style: italic;
+}

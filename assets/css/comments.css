@@ -450,3 +450,19 @@
   0% { background-position: 200% 0; }
   100% { background-position: -200% 0; }
 }
+
+/* ---------- زر الحساب في الترويسة ---------- */
+.account-slot { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 10px; margin-top: 18px; }
+.account-slot:empty { display: none; }
+.account-btn {
+  padding: 7px 18px; border-radius: 999px; cursor: pointer;
+  background: var(--sand-deep); color: #FFFFFF; border: 1px solid var(--sand-deep);
+  font-family: 'Thamania Sans', sans-serif; font-size: 0.86rem;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+.account-btn:hover { transform: translateY(-1px); background: var(--sand); border-color: var(--sand); }
+.account-btn.ghost { background: var(--card); color: var(--sand-deep); border-color: var(--line); }
+.account-btn.ghost:hover { background: var(--sand-deep); color: #FFFFFF; border-color: var(--sand-deep); }
+.account-hello { font-size: 0.9rem; color: var(--mist); }
+.account-hello strong { color: var(--sand-deep); }
+.account-hint { width: 100%; text-align: center; font-size: 0.78rem; color: var(--mist); }

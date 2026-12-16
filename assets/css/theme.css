@@ -1,0 +1,82 @@
+/* ==========================================================
+   الوضع الليلي + زر التبديل
+   يُفعَّل عبر <html data-theme="dark"> (يضبطه سكربت صغير في <head>)
+   ========================================================== */
+
+:root { color-scheme: light; }
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #16120E;
+  --card: #211B16;
+  --ink: #EDE4D8;
+  --sand: #C49A70;
+  --sand-deep: #B48759;
+  --mist: #A69A8C;
+  --line: #3A3129;
+  --skeleton-base: #27201A;
+  --skeleton-shine: #332A22;
+  --surface-strong: #2C241D;
+}
+
+/* انتقال ناعم عند التبديل فقط (لا يطبق عند تحميل الصفحة) */
+html.theme-transition,
+html.theme-transition *,
+html.theme-transition *::before,
+html.theme-transition *::after {
+  transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease !important;
+}
+
+/* ---------- زر التبديل العائم ---------- */
+.theme-toggle {
+  position: fixed;
+  top: 14px;
+  left: 14px;
+  z-index: 9000;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--sand-deep);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.theme-toggle:hover { transform: translateY(-1px) rotate(-12deg); }
+.theme-toggle svg { width: 19px; height: 19px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.theme-toggle .icon-sun { display: none; }
+:root[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+:root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+body.is-app .theme-toggle { top: calc(env(safe-area-inset-top, 0px) + 14px); }
+
+/* ---------- تصحيح الألوان الثابتة في الوضع الليلي ---------- */
+:root[data-theme="dark"] .img-error-box { background: var(--surface-strong); }
+:root[data-theme="dark"] .year-badge { background: rgba(33, 27, 22, 0.9); color: var(--sand); }
+:root[data-theme="dark"] .floating-dock { background: rgba(33, 27, 22, 0.92); }
+:root[data-theme="dark"] .modal-btn-confirm:hover,
+:root[data-theme="dark"] .btn-submit:hover,
+:root[data-theme="dark"] .btn:hover:not(:disabled) { background: var(--sand); }
+:root[data-theme="dark"] #toast { background: var(--surface-strong); color: var(--ink); border: 1px solid var(--line); }
+:root[data-theme="dark"] #notify-pill-banner { background-color: var(--surface-strong); }
+:root[data-theme="dark"] #update-banner button { background: var(--card); color: var(--ink); }
+:root[data-theme="dark"] .dropzone:hover,
+:root[data-theme="dark"] .dropzone.dragover { background: var(--surface-strong); }
+:root[data-theme="dark"] .photo-card:hover,
+:root[data-theme="dark"] .entry:hover { box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45); }
+
+/* درج التعليقات ونافذة الدخول */
+:root[data-theme="dark"] .comment-trigger-btn { background: rgba(33, 27, 22, 0.92); }
+:root[data-theme="dark"] .cm-header,
+:root[data-theme="dark"] .cm-item,
+:root[data-theme="dark"] .cm-footer,
+:root[data-theme="dark"] .auth-card,
+:root[data-theme="dark"] .auth-tab.active,
+:root[data-theme="dark"] .cm-skeleton { background: var(--card); }
+:root[data-theme="dark"] .cm-form textarea:focus,
+:root[data-theme="dark"] .auth-field input:focus { background: var(--surface-strong); }
+:root[data-theme="dark"] .cm-status.err { color: #F08A8A; }
+:root[data-theme="dark"] .cm-status.ok { color: #7FD1A2; }
