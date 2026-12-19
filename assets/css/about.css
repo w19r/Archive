@@ -1,0 +1,122 @@
+/* ==========================================================
+   صفحة حول مشروع الأرشيف (/about/)
+   ========================================================== */
+
+html { scroll-padding-top: 20px; }
+.about-main { padding: 40px 0 80px; }
+.about-wrap { max-width: 820px; display: flex; flex-direction: column; gap: 28px; }
+
+.about-section h2, .ai-warning h2, .ai-reason h3, .feature h3, .condition h3,
+.ai-instead h3, .about-toc a, .ai-kicker, .reason-num,
+.install-os-title, .step-num, .about-badge { font-family: 'Thamania Sans', sans-serif; font-weight: 700; }
+
+/* ---------- فهرس الصفحة ---------- */
+.about-toc { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 22px; }
+.about-toc a {
+  padding: 6px 14px; border-radius: 999px; font-size: 0.82rem;
+  background: var(--card); border: 1px solid var(--line); color: var(--sand-deep);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.about-toc a:hover { background: var(--sand-deep); color: #FFFFFF; border-color: var(--sand-deep); }
+.about-toc a.toc-warning { border-color: rgba(185, 28, 28, 0.45); color: #B91C1C; }
+.about-toc a.toc-warning:hover { background: #B91C1C; color: #FFFFFF; border-color: #B91C1C; }
+
+/* ---------- الأقسام العامة ---------- */
+.about-section {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg);
+  padding: 28px 26px;
+}
+.about-section h2 { font-size: 1.35rem; color: var(--sand-deep); margin-bottom: 12px; }
+.about-section p { font-size: 0.98rem; color: var(--ink); line-height: 1.95; }
+.about-section p + p { margin-top: 10px; }
+.about-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.about-badge { background: var(--bg); color: var(--sand-deep); border: 1px solid var(--line); padding: 4px 13px; border-radius: 20px; font-size: 0.8rem; }
+.inline-link { color: var(--sand-deep); font-family: 'Thamania Sans', sans-serif; text-decoration: underline; text-underline-offset: 3px; }
+.inline-link:hover { color: var(--ink); }
+
+/* ---------- تحذير الذكاء الاصطناعي ---------- */
+.ai-warning {
+  --warn: #B91C1C;
+  --warn-soft: rgba(185, 28, 28, 0.07);
+  background: var(--card);
+  border: 2px solid rgba(185, 28, 28, 0.35);
+  border-radius: var(--radius-lg);
+  padding: 30px 28px;
+  box-shadow: 0 14px 34px rgba(185, 28, 28, 0.08);
+}
+:root[data-theme="dark"] .ai-warning { --warn: #F08A8A; --warn-soft: rgba(240, 138, 138, 0.08); border-color: rgba(240, 138, 138, 0.35); box-shadow: none; }
+:root[data-theme="dark"] .about-toc a.toc-warning { color: #F08A8A; border-color: rgba(240, 138, 138, 0.4); }
+
+.ai-warning-head { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
+.ai-warning-icon {
+  flex-shrink: 0; width: 56px; height: 56px; border-radius: 50%;
+  background: var(--warn-soft); color: var(--warn);
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.ai-warning-icon svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+.ai-kicker { display: block; font-size: 0.8rem; color: var(--warn); letter-spacing: 0.02em; margin-bottom: 2px; }
+.ai-warning h2 { font-size: clamp(1.35rem, 3.6vw, 1.8rem); color: var(--ink); line-height: 1.4; }
+.ai-lead { font-size: 1.05rem; line-height: 2; color: var(--ink); margin-bottom: 22px; }
+
+.ai-reasons { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.ai-reason {
+  position: relative; background: var(--bg); border: 1px solid var(--line);
+  border-radius: var(--radius-md); padding: 18px 18px 16px;
+}
+.reason-num {
+  position: absolute; top: 16px; left: 16px; width: 26px; height: 26px; border-radius: 50%;
+  background: var(--warn-soft); color: var(--warn); font-size: 0.82rem;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.ai-reason h3 { font-size: 1.02rem; color: var(--warn); margin-bottom: 6px; padding-left: 34px; }
+.ai-reason p { font-size: 0.92rem; color: var(--ink); line-height: 1.85; }
+
+.ai-instead {
+  margin-top: 22px; padding: 18px 20px; border-radius: var(--radius-md);
+  background: var(--bg); border-right: 4px solid var(--sand-deep);
+}
+.ai-instead h3 { font-size: 1.05rem; color: var(--sand-deep); margin-bottom: 10px; }
+.ai-instead ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.ai-instead li { position: relative; padding-right: 22px; font-size: 0.94rem; line-height: 1.85; color: var(--ink); }
+.ai-instead li::before { content: "✓"; position: absolute; right: 0; top: 0; color: var(--sand-deep); font-weight: 700; }
+
+/* ---------- ما في الأرشيف ---------- */
+.feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 6px; }
+.feature { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 14px 16px; }
+.feature h3 { font-size: 0.98rem; color: var(--sand-deep); margin-bottom: 4px; }
+.about-section .feature p { font-size: 0.88rem; line-height: 1.75; }
+
+/* ---------- شروط الاستخدام ---------- */
+.conditions { display: flex; flex-direction: column; gap: 10px; }
+.condition { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 14px 16px; }
+.condition h3 { font-size: 0.98rem; color: var(--sand-deep); margin-bottom: 4px; }
+.about-section .condition p { font-size: 0.9rem; line-height: 1.75; }
+.condition.danger { border-color: rgba(185, 28, 28, 0.35); }
+.condition.danger h3 { color: #B91C1C; }
+:root[data-theme="dark"] .condition.danger h3 { color: #F08A8A; }
+
+/* ---------- التثبيت كتطبيق ---------- */
+.install-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 14px; }
+.install-os-card { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 16px 18px; }
+.install-os-title { font-size: 0.98rem; color: var(--sand-deep); margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.install-os-tag { font-size: 0.75rem; color: var(--mist); font-weight: 400; }
+.install-list { list-style: none; padding: 0; margin: 0; }
+.install-list li { font-size: 0.87rem; color: var(--ink); line-height: 1.7; margin-bottom: 8px; position: relative; padding-right: 24px; }
+.install-list li:last-child { margin-bottom: 0; }
+.step-num { position: absolute; right: 0; top: 3px; width: 17px; height: 17px; background: var(--sand-deep); color: #FFFFFF; border-radius: 50%; font-size: 0.7rem; display: inline-flex; align-items: center; justify-content: center; }
+.app-installed-note { display: none; background: var(--bg); border: 1px solid var(--sand); color: var(--sand-deep); padding: 10px 14px; border-radius: 10px; font-family: 'Thamania Sans', sans-serif; font-size: 0.85rem; margin-top: 10px; text-align: center; }
+body.is-app .app-installed-note { display: block; }
+
+/* ---------- English ---------- */
+.about-section.english { text-align: left; }
+.about-section.english h2, .about-section.english p { font-family: Georgia, 'Times New Roman', serif; }
+.about-section.english p { line-height: 1.75; }
+
+@media (max-width: 640px) {
+  .about-main { padding: 28px 0 60px; }
+  .ai-warning { padding: 22px 18px; }
+  .ai-warning-head { align-items: flex-start; }
+  .ai-warning-icon { width: 46px; height: 46px; }
+  .ai-reasons { grid-template-columns: 1fr; }
+  .about-section { padding: 22px 18px; }
+}

@@ -35,20 +35,7 @@ document.addEventListener("DOMContentLoaded", () => {
     localStorage.setItem("hideArchivePill_v2", "true");
   });
 
-  // 3. درج (حول مشروع الأرشيف)
-  const aboutBtn = document.getElementById("aboutToggleBtn");
-  const aboutDrawer = document.getElementById("aboutDrawer");
-  aboutBtn?.addEventListener("click", () => {
-    const isOpen = aboutDrawer.classList.toggle("open");
-    aboutBtn.classList.toggle("active", isOpen);
-    aboutBtn.setAttribute("aria-expanded", String(isOpen));
-  });
-
-  document.getElementById("goToFormLink")?.addEventListener("click", () => {
-    setTimeout(() => document.getElementById("contributor-name")?.focus(), 500);
-  });
-
-  // 4. نموذج المساهمة
+  // 3. نموذج المساهمة
   const form = document.getElementById("my-contact-form");
   const status = document.getElementById("form-status");
 

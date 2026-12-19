@@ -1,6 +1,6 @@
 importScripts("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js");
 
-const CACHE_NAME = 'alaydi-core-v2.1';
+const CACHE_NAME = 'alaydi-core-v2.2';
 const IMAGES_CACHE = 'alaydi-images-v2';
 
 const CORE_ASSETS = [
@@ -15,6 +15,7 @@ const CORE_ASSETS = [
   '/favicon.ico',
   '/mohammed/',
   '/abdulmajeed/',
+  '/about/',
   '/assets/fonts/thmanyahseriftext-Regular.woff2',
   '/assets/fonts/thmanyahseriftext-Medium.woff2'
 ];
